@@ -1,0 +1,172 @@
+/* ── Global ────────────────────────────────────────────────── */
+* {
+  font-family: "Google Sans", Roboto, sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* ── Sidebar — Chat list ──────────────────────────────────── */
+.recents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recents li {
+  list-style: none;
+  margin: 0.5rem;
+  margin-left: 0;
+  position: relative;
+}
+
+.recents li:hover {
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.072);
+}
+
+.active-chat {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Sidebar — Action icons (pencil + trash) ──────────────── */
+/* Hidden by default. Fade in on hover for a clean look. */
+.chat-actions {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.chat-item:hover .chat-actions {
+  opacity: 1;
+}
+
+.rename-icon,
+.delete-icon {
+  color: #888;
+  font-size: 0.8rem;
+  padding: 2px;
+  transition: color 0.15s ease;
+}
+
+.rename-icon:hover {
+  color: #4dabf7;
+}
+
+.delete-icon:hover {
+  color: #ff6b6b;
+}
+
+/* Prevent long titles from pushing action icons out of the row */
+.chat-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Sidebar — Inline rename input ────────────────────────── */
+/* Matches the surrounding list-item styling so it feels native. */
+.rename-input {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: inherit;
+  font-size: inherit;
+  padding: 2px 6px;
+  width: 100%;
+  outline: none;
+}
+
+.rename-input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Message list ─────────────────────────────────────────── */
+.message-list {
+  scroll-behavior: smooth;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0; /* Needed inside flex parents to allow shrinking */
+}
+
+/* ── Typing indicator (three bouncing dots) ────────────────── */
+/*
+ * Three dots that bounce in sequence, mimicking ChatGPT's typing UX.
+ * Each dot uses the same @keyframes with a staggered animation-delay.
+ */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+}
+
+.typing-indicator .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #888;
+  animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator .dot:nth-child(1) { animation-delay: 0s; }
+.typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── Assistant message bubble ─────────────────────────────── */
+.assistant-bubble {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Tighten ReactMarkdown paragraph spacing inside bubbles */
+.assistant-bubble p {
+  margin-bottom: 0.5rem;
+}
+
+.assistant-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Empty state (no messages) ────────────────────────────── */
+.empty-state {
+  opacity: 0.6;
+}
+
+/* ── Input area ───────────────────────────────────────────── */
+.upload-btn,
+.send-btn {
+  width: 5rem;
+}
+
+.input-group {
+  position: sticky;
+  bottom: 0;
+}
+
+/* ── Scrollable messages container ────────────────────────── */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* ── Recents — old .delete class (kept for backwards compat) ─ */
+.recents .delete {
+  position: absolute;
+  right: 0;
+}
